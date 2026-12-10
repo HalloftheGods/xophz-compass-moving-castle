@@ -138,6 +138,8 @@ class Xophz_Compass_Moving_Castle extends Xophz_Compass_Plugin_Base {
 
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-xophz-compass-moving-castle-magic-door.php';
 
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-moving-castle-mcp-abilities.php';
+
 
 	}
 
@@ -205,6 +207,10 @@ class Xophz_Compass_Moving_Castle extends Xophz_Compass_Plugin_Base {
 		$magic_door = new Xophz_Compass_Moving_Castle_Magic_Door();
 		$this->loader->add_action( 'rest_api_init', $magic_door, 'register_routes' );
 		$this->loader->add_action( 'setup_theme', $magic_door, 'apply_theme_override' );
+
+		$plugin_mcp = new Moving_Castle_MCP_Abilities();
+		$this->loader->add_action( 'wp_abilities_api_categories_init', $plugin_mcp, 'register_category' );
+		$this->loader->add_action( 'wp_abilities_api_init', $plugin_mcp, 'register_abilities' );
 	}
 
 	/**
